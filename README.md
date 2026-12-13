@@ -1,6 +1,6 @@
-# Odcinek – strona i baza odcinków
+# NaLimicie – strona i baza odcinków
 
-Strona wsparcia i polityka prywatności aplikacji **Odcinek** (iOS) oraz automat, który co noc buduje
+Strona wsparcia i polityka prywatności aplikacji **NaLimicie** (iOS) oraz automat, który co noc buduje
 bazę odcinkowych pomiarów prędkości (OPP) z OpenStreetMap i publikuje ją jako `sections.json`
 na GitHub Pages.
 
