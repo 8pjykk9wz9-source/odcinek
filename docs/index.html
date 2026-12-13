@@ -3,345 +3,347 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NaLimicie – Twoja średnia na odcinkowym pomiarze prędkości</title>
-<meta name="description" content="NaLimicie liczy Twoją średnią prędkość na odcinkach OPP w Polsce – od bramki do bramki – i mówi, kiedy zwolnić. Działa w tle obok nawigacji. Bez konta, bez reklam, bez śledzenia.">
-<meta name="theme-color" content="#000000">
+<title>NaLimicie – średnia prędkość na odcinkowym pomiarze</title>
+<meta name="description" content="NaLimicie liczy Twoją średnią na odcinkach OPP w Polsce – od bramki do bramki – i mówi, ile możesz jechać. Działa w tle obok nawigacji. Bez konta, bez reklam, bez śledzenia.">
+<meta name="theme-color" content="#f2f0eb">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nalimicie.com.pl/">
-<meta property="og:title" content="NaLimicie – średnia na odcinkowym pomiarze prędkości">
-<meta property="og:description" content="Jedź spokojnie przez OPP. Aplikacja liczy średnią jak system pomiarowy i mówi, ile możesz jechać.">
+<meta property="og:title" content="NaLimicie – odcinkowy pomiar liczy średnią. Ty już nie musisz.">
+<meta property="og:description" content="Średnia na żywo, ile możesz jechać i jedno „Zwolnij!”, kiedy trzeba. Aplikacja na iPhone’a.">
 <meta property="og:image" content="https://nalimicie.com.pl/img/icon-512.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://nalimicie.com.pl/">
 <style>
 :root{
-  --bg:#000;--bg2:#0d0d0f;--card:#161618;--line:#2a2a2e;
-  --text:#f5f5f7;--muted:#a1a1a6;--green:#30d158;--green-d:#1f9e40;--orange:#ff9f0a;--red:#e8202a;
-  --r:22px;--max:1120px;
+  --paper:#f2f0eb;--paper2:#e9e6df;--ink:#111110;--ink2:#55534e;--ink3:#8c8a84;--hair:rgba(17,17,16,.12);
+  --asphalt:#141414;--green:#1e9a4a;--orange:#e07b00;--red:#d6262d;
+  --max:1180px;--pad:clamp(20px,4vw,40px);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--green);text-decoration:none}
-a:hover{text-decoration:underline}
-img{max-width:100%;display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
-h2{font-size:clamp(30px,4.6vw,48px);font-weight:700}
-h3{font-size:20px;font-weight:650;letter-spacing:-.01em}
-.eyebrow{color:var(--green);font-weight:600;font-size:15px;letter-spacing:.02em;margin:0 0 12px}
-.lead{color:var(--muted);font-size:clamp(18px,2vw,21px);max-width:640px}
-section{padding:110px 0}
-.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(36px,5.4vw,68px)}
+p{margin:0}
+.muted{color:var(--ink2)}
+.small{font-size:15px;color:var(--ink3)}
 
-/* nav */
-header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;font-size:18px}
-.brand img{width:30px;height:30px;border-radius:8px}
-nav a{color:var(--muted);font-size:14px;margin-left:24px}
-nav a:hover{color:var(--text);text-decoration:none}
-nav .pill{color:#000;background:var(--green);padding:7px 14px;border-radius:999px;font-weight:600}
-@media(max-width:720px){nav a:not(.pill){display:none}}
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:-.01em}
+.sign{width:28px;height:28px;border-radius:50%;border:4.5px solid var(--red);background:#fff;display:grid;place-items:center;font:800 9px/1 var(--display);letter-spacing:-.03em}
+.top nav{display:flex;gap:28px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--ink2)}
+.top nav a:hover{color:var(--ink)}
+@media(max-width:700px){.top nav a:not(:last-child){display:none}}
 
 /* hero */
-.hero{padding:72px 0 40px;overflow:hidden;background:radial-gradient(900px 500px at 75% 30%,rgba(48,209,88,.16),transparent 70%)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,80px);font-weight:800}
-.hero h1 em{font-style:normal;color:var(--green)}
-.hero .lead{margin:22px 0 32px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;border-radius:14px;padding:10px 20px 10px 16px;font-weight:600;line-height:1.15}
-.badge svg{width:26px;height:26px}
-.badge small{display:block;font-size:11px;font-weight:500;opacity:.75}
-.badge span{font-size:19px}
-.badge:hover{text-decoration:none;opacity:.9}
-.badge.soon{background:#1c1c1e;color:var(--text);border:1px solid var(--line)}
-.ghost{color:var(--text);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-weight:600}
-.ghost:hover{text-decoration:none;border-color:#555}
-.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;color:var(--muted);font-size:15px}
-.ticks span::before{content:"✓ ";color:var(--green);font-weight:700}
+.hero{padding-top:clamp(40px,8vw,110px)}
+.hero h1{font-size:clamp(48px,8.6vw,118px);letter-spacing:-.05em;line-height:.95;max-width:13.5ch}
+.hero h1 span{color:var(--ink3)}
+.hero-row{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:40px}
+.hero-row p{max-width:31em;font-size:clamp(18px,1.6vw,21px);color:var(--ink2)}
+.store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;border-radius:12px;padding:9px 18px 9px 14px;line-height:1.1}
+.store svg{width:24px;height:28px}
+.store small{display:block;font-size:11px;opacity:.7}
+.store b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.actions a.link{font-size:15px;color:var(--ink2);text-underline-offset:3px}
+@media(max-width:760px){.hero-row{grid-template-columns:1fr}}
 
-/* phone */
-.phone{position:relative;width:min(330px,78vw);margin:0 auto;aspect-ratio:1320/2868;border-radius:54px;padding:10px;background:linear-gradient(145deg,#3a3a3c,#111 40%,#2c2c2e);box-shadow:0 40px 120px rgba(48,209,88,.22),0 0 0 1px rgba(255,255,255,.06)}
-.phone img{width:100%;height:100%;object-fit:cover;border-radius:44px;background:#000}
-.phone.sm{width:min(290px,74vw)}
+/* phones */
+.phones{position:relative;margin-top:clamp(56px,8vw,96px);height:clamp(420px,62vw,760px)}
+.ph{position:absolute;top:0;width:clamp(170px,26vw,330px);aspect-ratio:1320/2868;border-radius:13%/6%;padding:1.3%;background:#0b0b0b;box-shadow:0 40px 70px -30px rgba(0,0,0,.45),0 12px 24px -12px rgba(0,0,0,.3)}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:11.5%/5.3%}
+.ph.a{left:50%;transform:translateX(-50%);z-index:3}
+.ph.b{left:50%;transform:translateX(-128%) translateY(9%) scale(.9);z-index:2}
+.ph.c{left:50%;transform:translateX(28%) translateY(9%) scale(.9);z-index:2}
+@media(max-width:700px){.ph.b{transform:translateX(-112%) translateY(10%) scale(.86)}.ph.c{transform:translateX(12%) translateY(10%) scale(.86)}}
 
-/* stats */
-.stats{padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.stats b{display:block;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em}
-.stats span{color:var(--muted);font-size:14px}
-@media(max-width:720px){.stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:28px}}
-
-/* problem */
-.problem .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:0}
-.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.calc .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
-.calc .row:last-child{border:0}
-.calc .row b{font-variant-numeric:tabular-nums}
-.calc .bad{color:var(--orange)}
-.calc .note{color:var(--muted);font-size:14px;margin-top:14px}
+/* road */
+.road{padding:clamp(80px,11vw,150px) 0}
+.road h2{max-width:13ch}
+.road .intro{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.road .intro p{color:var(--ink2);max-width:30em}
+@media(max-width:860px){.road .intro{grid-template-columns:1fr}}
+.track{position:relative;margin-top:72px;height:120px}
+.track .line{position:absolute;left:0;right:0;top:58px;height:2px;background:var(--hair)}
+.track .done{position:absolute;left:0;top:57px;height:4px;border-radius:2px;background:var(--green);width:0}
+.gate{position:absolute;top:28px;width:2px;height:62px;background:var(--ink)}
+.gate span{position:absolute;top:-26px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.gate.s{left:0}.gate.s span{left:0}
+.gate.m{right:0}.gate.m span{right:0}
+.km{position:absolute;top:100px;font-size:13px;color:var(--ink3);white-space:nowrap}
+.car,.ghost{position:absolute;top:44px;width:30px;height:30px;margin-left:-15px;border-radius:50%;display:grid;place-items:center}
+.car{background:var(--green);box-shadow:0 0 0 6px rgba(30,154,74,.15);transition:background .3s,box-shadow .3s;z-index:2}
+.car::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.ghost{border:2px dashed var(--ink3);background:var(--paper)}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair);margin-top:28px}
+.readout div{padding:26px 0 0}
+.readout div+div{padding-left:28px;border-left:1px solid var(--hair)}
+.readout b{display:block;font:700 clamp(40px,6vw,76px)/1 var(--display);letter-spacing:-.045em;transition:color .3s}
+.readout span{display:block;margin-top:10px;font-size:15px;color:var(--ink2)}
+#avg,#allow{color:var(--green)}
+.over .car{background:var(--orange);box-shadow:0 0 0 6px rgba(224,123,0,.18)}
+.over .done{background:var(--orange)}
+.over #avg,.over #allow{color:var(--orange)}
+.legend{display:flex;gap:22px;margin-top:20px;font-size:14px;color:var(--ink3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:7px}
+.legend i.g{background:none;border:1.5px dashed var(--ink3)}
+@media(max-width:600px){.readout div+div{padding-left:14px}.readout b{font-size:34px}.readout span{font-size:12px;line-height:1.35}.legend{font-size:12px}}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;text-align:left}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
-.step .n{width:36px;height:36px;border-radius:50%;background:rgba(48,209,88,.15);color:var(--green);display:grid;place-items:center;font-weight:700;margin-bottom:18px}
-.step p{color:var(--muted);margin:10px 0 0;font-size:16px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:40px}
+.section-head .small{white-space:nowrap}
+.steps{border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(3,1fr)}
+.steps>div{padding:36px 32px 8px 0}
+.steps>div+div{padding-left:32px;border-left:1px solid var(--hair)}
+.steps .n{font:300 64px/1 var(--display);letter-spacing:-.04em;color:var(--ink3)}
+.steps h3{font-size:26px;margin:26px 0 12px;letter-spacing:-.02em}
+.steps p{color:var(--ink2)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.steps>div{padding-bottom:32px}.steps>div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair)}}
 
-/* features */
-.features{background:var(--bg2)}
-.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.f .ic{font-size:28px;line-height:1;margin-bottom:16px}
-.f p{color:var(--muted);margin:8px 0 0;font-size:16px}
-.f.big{grid-column:span 2;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+/* night */
+.night{background:var(--asphalt);color:#f4f3ef;margin-top:clamp(80px,11vw,150px);padding:clamp(80px,11vw,140px) 0;overflow:hidden}
+.night .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.night .muted{color:#a3a19b}
+.quote{font:600 clamp(30px,4.2vw,54px)/1.1 var(--display);letter-spacing:-.03em;margin:44px 0 0}
+.quote+.quote{margin-top:22px}
+.quote.o{color:#ff9a1f}
+.quote small{display:block;font:500 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#7d7b76;margin-bottom:8px}
+.night .ph{position:relative;left:auto;transform:none;margin:0 auto;width:min(320px,72vw);box-shadow:0 40px 90px -30px rgba(255,154,31,.25)}
+@media(max-width:860px){.night .grid{grid-template-columns:1fr}}
 
-/* voice bubble */
-.voice{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-.voice div{align-self:flex-start;background:#1f1f22;border-radius:16px 16px 16px 4px;padding:9px 14px;font-size:15px}
-.voice div.o{background:rgba(255,159,10,.16);color:var(--orange);font-weight:650}
-
-/* lock screen mock */
-.lock{width:250px;border-radius:24px;padding:16px 18px;background:rgba(40,40,44,.9);border:1px solid var(--line)}
-.lock .top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-.lock .mid{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px}
-.lock .mid b{font-size:44px;color:var(--green);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.lock .bar{height:6px;border-radius:3px;background:#3a3a3c;overflow:hidden}
-.lock .bar i{display:block;height:100%;width:62%;background:var(--green)}
-.island{margin:0 auto 14px;width:200px;height:34px;border-radius:20px;background:#000;border:1px solid #222;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:14px;font-weight:700}
-.island .g{color:var(--green)}
-
-/* map */
-.map .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.list{margin:26px 0 0;padding:0;list-style:none}
-.list li{padding:10px 0 10px 30px;position:relative;color:var(--muted)}
-.list li b{color:var(--text);font-weight:600}
-.list li::before{content:"";position:absolute;left:0;top:17px;width:12px;height:12px;border-radius:50%;background:var(--green)}
+/* spec list */
+.spec{padding:clamp(80px,11vw,150px) 0}
+.rows{border-top:1px solid var(--ink)}
+.rows>div{display:grid;grid-template-columns:minmax(180px,1fr) 1.6fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--hair)}
+.rows h3{font-size:20px;letter-spacing:-.015em;line-height:1.3}
+.rows p{color:var(--ink2)}
+@media(max-width:700px){.rows>div{grid-template-columns:1fr;gap:6px}}
+.spec .split{display:grid;grid-template-columns:.75fr 1.25fr;gap:72px;align-items:start}
+.spec .split .ph{position:sticky;top:40px;left:auto;transform:none;width:min(300px,70vw)}
+@media(max-width:860px){.spec .split{grid-template-columns:1fr;gap:56px}.spec .split .ph{position:relative;top:0;margin:0 auto}}
 
 /* privacy */
-.privacy{background:linear-gradient(180deg,var(--bg),#04170a)}
-.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-.pgrid div{border:1px solid rgba(48,209,88,.25);border-radius:18px;padding:22px;text-align:center}
-.pgrid b{display:block;font-size:30px;color:var(--green);margin-bottom:4px}
-.pgrid span{color:var(--muted);font-size:15px}
+.privacy{background:var(--paper2);padding:clamp(80px,11vw,150px) 0}
+.privacy h2{max-width:15ch}
+.privacy .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+.privacy .cols p{color:var(--ink2);border-top:1px solid var(--ink);padding-top:18px}
+.privacy .cols b{color:var(--ink);display:block;margin-bottom:6px}
+@media(max-width:760px){.privacy .cols{grid-template-columns:1fr}}
 
 /* faq */
-.faq .wrap{max-width:820px}
-details{border-bottom:1px solid var(--line);padding:20px 0}
-summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq{padding:clamp(80px,11vw,150px) 0}
+.faq .grid{display:grid;grid-template-columns:1fr 1.6fr;gap:60px}
+@media(max-width:860px){.faq .grid{grid-template-columns:1fr;gap:32px}}
+details{border-bottom:1px solid var(--hair)}
+details:first-child{border-top:1px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:19px;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--green);font-size:24px;line-height:1;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);margin:12px 0 0}
+summary::after{content:"";flex:none;width:10px;height:10px;margin:6px 4px 0 0;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:11px}
+details p{color:var(--ink2);padding:0 40px 24px 0}
 
-/* final */
-.final{text-align:center;padding:120px 0;background:radial-gradient(700px 400px at 50% 60%,rgba(48,209,88,.18),transparent 70%)}
-.final img{width:96px;height:96px;border-radius:22px;margin:0 auto 26px;box-shadow:0 20px 60px rgba(48,209,88,.3)}
-.final .cta{justify-content:center;margin-top:30px}
-
-footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--muted);font-size:14px}
-footer .wrap{display:grid;gap:14px}
-footer a{color:var(--muted);text-decoration:underline}
-footer .links a{margin-right:20px;color:var(--text);text-decoration:none}
-
-@media(max-width:900px){
-  section{padding:80px 0}
-  .hero .wrap,.problem .grid,.map .grid{grid-template-columns:1fr}
-  .hero{padding-top:44px;text-align:center}
-  .hero .lead{margin-left:auto;margin-right:auto}
-  .hero .cta,.hero .ticks{justify-content:center}
-  .steps,.fgrid{grid-template-columns:1fr}
-  .f.big{grid-column:auto;grid-template-columns:1fr}
-  .f.big .lock{margin:0 auto}
-  .pgrid{grid-template-columns:repeat(2,1fr)}
-  .map .phone{order:-1}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* end */
+.end{border-top:1px solid var(--hair);padding:clamp(90px,12vw,160px) var(--pad) clamp(60px,8vw,100px)}
+.end h2{font-size:clamp(44px,7.6vw,104px);letter-spacing:-.05em;line-height:.96;max-width:12ch}
+.end .row{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:44px}
+footer{padding:36px 0 56px;border-top:1px solid var(--hair);font-size:14px;color:var(--ink3)}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer nav a{color:var(--ink);text-decoration:none}
+footer p+p{margin-top:8px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#"><img src="img/icon-512.png" alt="">NaLimicie</a>
-    <nav>
-      <a href="#jak">Jak to działa</a>
-      <a href="#funkcje">Funkcje</a>
-      <a href="#prywatnosc">Prywatność</a>
-      <a href="#pytania">Pytania</a>
-      <a class="pill" href="#pobierz">Pobierz</a>
-    </nav>
-  </div>
+<header class="wrap top">
+  <a class="mark" href="#"><span class="sign" aria-hidden="true">140</span>NaLimicie</a>
+  <nav><a href="#jak">Jak działa</a><a href="#prywatnosc">Prywatność</a><a href="#pytania">Pytania</a><a href="#pobierz"><b>Pobierz</b></a></nav>
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Odcinkowy pomiar prędkości · iPhone</p>
-      <h1>Przejedź odcinek <em>na&nbsp;limicie.</em></h1>
-      <p class="lead"><b style="color:var(--text)">Bez liczenia w głowie.</b> NaLimicie liczy Twoją średnią tak jak system pomiarowy – od bramki do bramki – i na bieżąco mówi, ile możesz jechać, żeby zmieścić się w limicie.</p>
-      <div class="cta" id="pobierz">
-        <!-- Po publikacji w App Store: zamień href na link do aplikacji i usuń klasę "soon". -->
-        <a class="badge soon" href="mailto:nalimicie.app@gmail.com?subject=Chc%C4%99%20testowa%C4%87%20NaLimicie" aria-label="Wkrótce w App Store">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.4-.92-2.41-3.66ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28Z"/></svg>
-          <div><small>Wkrótce w</small><span>App Store</span></div>
-        </a>
-        <a class="ghost" href="mailto:nalimicie.app@gmail.com?subject=Chc%C4%99%20testowa%C4%87%20NaLimicie">Chcę testować wcześniej →</a>
-      </div>
-      <div class="ticks"><span>Za darmo</span><span>Bez konta</span><span>Bez reklam</span><span>Działa w tle</span></div>
+<section class="wrap hero">
+  <h1>Odcinkowy pomiar liczy średnią. <span>Ty już nie musisz.</span></h1>
+  <div class="hero-row">
+    <p>NaLimicie liczy Twoją średnią prędkość od bramki do bramki – tak jak system pomiarowy – i mówi, ile możesz jechać, żeby na mecie wszystko się zgadzało.</p>
+    <div class="actions">
+      <!-- Po publikacji w App Store: podmień href na link do aplikacji i „Wkrótce w” na „Pobierz z”. -->
+      <a class="store" href="mailto:nalimicie.app@gmail.com?subject=Chc%C4%99%20testowa%C4%87%20NaLimicie">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.750 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.4-.92-2.41-3.66ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28Z"/></svg>
+        <span><small>Wkrótce w</small><b>App Store</b></span>
+      </a>
+      <a class="link" href="mailto:nalimicie.app@gmail.com?subject=Chc%C4%99%20testowa%C4%87%20NaLimicie">Chcę testować wcześniej</a>
     </div>
-    <div class="phone"><img src="img/jazda.jpg" width="500" height="1086" alt="Ekran jazdy: średnia 107 km/h, możesz jechać do 140, 62 sekundy zapasu"></div>
+  </div>
+  <div class="phones" aria-label="Ekrany aplikacji">
+    <div class="ph b"><img src="img/zwolnij.jpg" width="414" height="900" alt="Średnia 140 na pomarańczowo: zwolnij do 139"></div>
+    <div class="ph a"><img src="img/jazda.jpg" width="414" height="900" alt="Średnia 104 na zielono: możesz jechać do 140, 73 sekundy zapasu"></div>
+    <div class="ph c"><img src="img/wynik.jpg" width="414" height="900" alt="Wynik odcinka: średnia 115, w limicie 140"></div>
   </div>
 </section>
 
-<div class="stats">
+<section class="road" id="jak">
   <div class="wrap">
-    <div><b>232</b><span>odcinki w bazie</span></div>
-    <div><b>Codziennie</b><span>aktualizacja odcinków</span></div>
-    <div><b>600 m</b><span>zapowiedź przed bramką</span></div>
-    <div><b>0</b><span>danych wysyłanych z telefonu</span></div>
-  </div>
-</div>
+    <div class="intro">
+      <h2>Liczy się cały odcinek, nie jedna chwila.</h2>
+      <p>Kilka kilometrów za szybko i średnia przekracza limit – nawet jeśli potem zwolnisz. Licznik w aucie tego nie pokaże. NaLimicie pokazuje to na bieżąco: ile masz zapasu i ile możesz teraz jechać.</p>
+    </div>
 
-<section class="problem">
+    <div id="sim" aria-hidden="true">
+      <div class="track">
+        <div class="line"></div><div class="done" id="done"></div>
+        <div class="gate s"><span>Start</span></div><div class="gate m"><span>Meta</span></div>
+        <div class="ghost" id="ghost"></div><div class="car" id="car"></div>
+        <div class="km" style="left:0">0 km</div><div class="km num" id="kmnow" style="left:50%;transform:translateX(-50%)">A1 · limit 140</div><div class="km" style="right:0">14 km</div>
+      </div>
+      <div class="readout">
+        <div><b class="num" id="avg">–</b><span>Twoja średnia, km/h</span></div>
+        <div><b class="num" id="allow">140</b><span id="allowLbl">Możesz jechać do, km/h</span></div>
+        <div><b class="num" id="buf">0 s</b><span>Zapas względem jazdy z limitem</span></div>
+      </div>
+      <div class="legend"><span><i></i>Ty</span><span><i class="g"></i>Tempo równo z limitem</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="kroki">
+  <div class="section-head"><h2 id="kroki" style="font-size:clamp(30px,3.6vw,44px)">Jak z tego korzystać</h2><span class="small">Bez konfiguracji</span></div>
+  <div class="steps">
+    <div><div class="n">1</div><h3>Stuknij „Jadę”</h3><p>Raz, przed wyjazdem. Potem włącz nawigację, muzykę i zablokuj ekran – aplikacja pracuje w tle.</p></div>
+    <div><div class="n">2</div><h3>Jedź jak zwykle</h3><p>Około 600 m przed bramką usłyszysz zapowiedź z limitem. Pomiar startuje sam, gdy mijasz bramkę.</p></div>
+    <div><div class="n">3</div><h3>Reaguj na jedno słowo</h3><p>Gdy średnia przekroczy limit, usłyszysz „Zwolnij!” – raz, bez powtarzania. Na mecie zobaczysz wynik.</p></div>
+  </div>
+</section>
+
+<section class="night">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">Dlaczego to trudne</p>
-      <h2>Odcinkowy pomiar nie patrzy na chwilę. Patrzy na średnią.</h2>
-      <p class="lead" style="margin-top:20px">Wystarczy kilka kilometrów za szybko, żeby średnia z całego odcinka przekroczyła limit – nawet jeśli potem zwolnisz. A z licznika w aucie średniej nie odczytasz.</p>
-      <p class="lead" style="margin-top:14px">NaLimicie pokazuje ją cały czas i podpowiada, ile możesz jechać, żeby na mecie wszystko się zgadzało. Jeśli masz zapas – widzisz go w sekundach.</p>
+      <h2>Mówi tylko wtedy, kiedy ma coś do powiedzenia.</h2>
+      <p class="muted" style="margin-top:22px;max-width:30em">Muzyka i nawigacja przyciszają się na czas komunikatu i od razu wracają. Żadnych dzwonków, żadnych powtórzeń.</p>
+      <p class="quote"><small>600 m przed bramką</small>„Odcinek za sześćset metrów. Limit sto czterdzieści.”</p>
+      <p class="quote o"><small>Gdy średnia przekroczy limit</small>„Zwolnij!”</p>
     </div>
-    <div class="calc" aria-label="Przykład">
-      <div class="row"><span>Odcinek A1, limit</span><b>140 km/h</b></div>
-      <div class="row"><span>Pierwsze 5 km</span><b class="bad">155 km/h</b></div>
-      <div class="row"><span>Średnia w tej chwili</span><b class="bad">155 km/h</b></div>
-      <div class="row"><span>Do mety zostało</span><b>9 km</b></div>
-      <div class="row"><span>NaLimicie: możesz jechać do</span><b style="color:var(--green)">132 km/h</b></div>
-      <p class="note">Zamiast hamować do 100 „na wszelki wypadek”, jedziesz tyle, ile naprawdę możesz.</p>
-    </div>
+    <div class="ph"><img src="img/zwolnij.jpg" width="414" height="900" alt="Ekran: zwolnij do 139" loading="lazy"></div>
   </div>
 </section>
 
-<section class="how center" id="jak" style="background:var(--bg2)">
-  <div class="wrap">
-    <p class="eyebrow">Jak to działa</p>
-    <h2>Trzy kroki. Potem już tylko jedziesz.</h2>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Stuknij „Jadę”</h3><p>Raz, przed wyjazdem. Możesz włączyć nawigację, muzykę i zablokować ekran – NaLimicie działa w tle.</p></div>
-      <div class="step"><div class="n">2</div><h3>Wjedź na odcinek</h3><p>Ok. 600 m przed bramką usłyszysz zapowiedź z limitem. Pomiar startuje sam, gdy mijasz bramkę.</p></div>
-      <div class="step"><div class="n">3</div><h3>Słuchaj „Zwolnij!”</h3><p>Gdy średnia przekroczy limit, aplikacja powie to raz, wyraźnie. Na mecie zobaczysz swój wynik.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="features" id="funkcje">
-  <div class="wrap">
-    <div class="center">
-      <p class="eyebrow">Funkcje</p>
-      <h2>Wszystko, czego potrzebujesz na odcinku.<br>Nic więcej.</h2>
-    </div>
-    <div class="fgrid">
-      <div class="f big">
-        <div>
-          <div class="ic">🔒</div>
-          <h3>Na ekranie blokady i w Dynamic Island</h3>
-          <p>Średnia, prędkość, na którą możesz sobie pozwolić, i postęp na odcinku – bez odblokowywania telefonu i bez wychodzenia z nawigacji.</p>
-        </div>
-        <div>
-          <div class="island"><span class="g">107</span><span style="color:var(--muted)">do 140</span></div>
-          <div class="lock" aria-hidden="true">
-            <div class="top"><span>NaLimicie · A1</span><span>6,1 km</span></div>
-            <div class="mid"><b>107</b><span style="color:var(--muted);font-size:14px;line-height:1.3">średnia km/h<br>możesz 140</span></div>
-            <div class="bar"><i></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="f">
-        <div class="ic">🗣️</div>
-        <h3>Głos, który nie gada za dużo</h3>
-        <div class="voice"><div>„Odcinek za sześćset metrów, limit sto czterdzieści.”</div><div class="o">„Zwolnij!”</div></div>
-      </div>
-      <div class="f"><div class="ic">🎯</div><h3>Średnia jak w systemie</h3><p>Liczona od bramki wjazdowej do wyjazdowej, z dokładnym GPS przez cały odcinek.</p></div>
-      <div class="f"><div class="ic">🧭</div><h3>Obok nawigacji i muzyki</h3><p>Działa z Mapami, Google Maps i Waze. Muzyka cichnie tylko na czas komunikatu.</p></div>
-      <div class="f"><div class="ic">⏱️</div><h3>Zapas w sekundach</h3><p>Widzisz, ile czasu „w zapasie” masz względem jazdy równo z limitem.</p></div>
-      <div class="f"><div class="ic">🚚</div><h3>Osobowy lub ciężarowy</h3><p>Wybierz typ pojazdu – aplikacja użyje właściwego limitu na każdym odcinku.</p></div>
-      <div class="f"><div class="ic">🔋</div><h3>Oszczędza baterię</h3><p>Pełna dokładność GPS na odcinkach, a poza nimi tylko tyle, ile trzeba.</p></div>
-      <div class="f"><div class="ic">📜</div><h3>Historia przejazdów</h3><p>Każdy odcinek z wynikiem – zapisany tylko w Twoim telefonie.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="map">
-  <div class="wrap grid">
-    <div class="phone sm"><img src="img/odcinek.jpg" width="500" height="1086" alt="Szczegóły odcinka na autostradzie A1 z mapą, długością i limitami" loading="lazy"></div>
+<section class="spec" id="funkcje">
+  <div class="wrap split">
+    <div class="ph"><img src="img/odcinek.jpg" width="414" height="900" alt="Odcinek A1 na mapie: start, meta, długość 14 km, limity" loading="lazy"></div>
     <div>
-      <p class="eyebrow">Odcinki w całej Polsce</p>
-      <h2>Autostrady, ekspresówki, krajówki.</h2>
-      <p class="lead" style="margin-top:20px">Baza obejmuje odcinkowe pomiary prędkości w obu kierunkach jazdy i jest aktualizowana codziennie – nowe odcinki pojawiają się same, bez aktualizacji aplikacji.</p>
-      <ul class="list">
-        <li><b>Mapa każdego odcinka</b> – start, meta i przebieg trasy.</li>
-        <li><b>Limity</b> dla aut osobowych i ciężarowych.</li>
-        <li><b>Długość i numer CANARD</b> – żebyś wiedział, gdzie jesteś.</li>
-      </ul>
+      <h2 style="margin-bottom:44px;font-size:clamp(34px,4.2vw,54px)">Wszystko, co potrzebne. Nic ponad&nbsp;to.</h2>
+      <div class="rows">
+        <div><h3>Ekran blokady i Dynamic Island</h3><p>Średnia, prędkość, na którą możesz sobie pozwolić, i postęp na odcinku – bez odblokowywania telefonu.</p></div>
+        <div><h3>Obok nawigacji</h3><p>Działa razem z Mapami Apple, Google Maps i Waze.</p></div>
+        <div><h3>232 odcinki</h3><p>Autostrady, drogi ekspresowe i krajowe, w obu kierunkach. Baza aktualizuje się codziennie, bez aktualizacji aplikacji.</p></div>
+        <div><h3>Osobowy lub ciężarowy</h3><p>Wybierasz pojazd, a aplikacja stosuje właściwy limit na każdym odcinku.</p></div>
+        <div><h3>Dokładnie tam, gdzie trzeba</h3><p>Pełna dokładność GPS od 3 km przed bramką do mety. Poza odcinkami GPS pracuje oszczędnie.</p></div>
+        <div><h3>Historia przejazdów</h3><p>Każdy odcinek z czasem, średnią i wykresem prędkości – zapisany tylko w Twoim telefonie.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="privacy center" id="prywatnosc">
+<section class="privacy" id="prywatnosc">
   <div class="wrap">
-    <p class="eyebrow">Prywatność</p>
-    <h2>Twoja trasa zostaje w Twoim telefonie.</h2>
-    <p class="lead" style="margin-top:20px">Nie zakładasz konta. Nie wysyłamy Twojej lokalizacji ani historii przejazdów. Bez „Jadę” aplikacja nie używa lokalizacji w tle.</p>
-    <div class="pgrid">
-      <div><b>0</b><span>kont i logowań</span></div>
-      <div><b>0</b><span>reklam</span></div>
-      <div><b>0</b><span>śledzenia i analityki</span></div>
-      <div><b>100%</b><span>obliczeń na telefonie</span></div>
+    <h2>Nie wiemy, gdzie jeździsz. I nie chcemy wiedzieć.</h2>
+    <div class="cols">
+      <p><b>Bez konta</b>Instalujesz i jedziesz. Nie podajesz e-maila ani numeru telefonu.</p>
+      <p><b>Bez śledzenia</b>Żadnych reklam ani analityki. Lokalizacja i historia przejazdów nie opuszczają telefonu.</p>
+      <p><b>Bez tła, gdy nie jedziesz</b>Bez „Jadę” aplikacja używa lokalizacji tylko wtedy, gdy masz ją otwartą.</p>
     </div>
   </div>
 </section>
 
 <section class="faq" id="pytania">
-  <div class="wrap">
-    <p class="eyebrow">Pytania i pomoc</p>
-    <h2 style="margin-bottom:24px">Najczęstsze pytania</h2>
-    <details><summary>Czy aplikacja jest legalna?</summary><p>Tak. Informowanie o lokalizacji odcinkowych pomiarów prędkości jest w Polsce legalne. NaLimicie nie wykrywa urządzeń pomiarowych – korzysta z publicznej mapy odcinków i GPS w telefonie.</p></details>
-    <details><summary>Ile kosztuje?</summary><p>NaLimicie jest bezpłatne, bez reklam i bez konta.</p></details>
-    <details><summary>Pomiar nie startuje. Co zrobić?</summary><p>Przed jazdą stuknij „Jadę” – wtedy pomiar działa także przy zablokowanym ekranie i z nawigacją na wierzchu. Sprawdź, czy włączona jest dokładna lokalizacja (Ustawienia iPhone’a → Aplikacje → NaLimicie → Lokalizacja). Pomiar zaczyna się dopiero po przejechaniu bramki startowej w kierunku jazdy.</p></details>
-    <details><summary>Dlaczego aplikacja prosi o lokalizację „Zawsze”?</summary><p>Dzięki temu jazda rozpoczęta przyciskiem „Jadę” nie przerwie się, jeśli iOS zamknie aplikację w tle. Bez „Jadę” lokalizacja nie jest używana w tle i nigdy nie opuszcza telefonu.</p></details>
-    <details><summary>Nie słyszę komunikatów.</summary><p>Sprawdź, czy komunikaty nie są wyciszone na ekranie głównym aplikacji i czy w Ustawieniach → Komunikaty głos nie jest wyłączony. Sprawdź też głośność telefonu i połączenie z autem.</p></details>
-    <details><summary>Czy to zużywa dużo baterii?</summary><p>Na odcinku GPS pracuje z pełną dokładnością. Daleko od odcinków aplikacja ogranicza GPS, a na postoju prawie go nie używa. W uchwycie z ładowarką nie ma to praktycznie znaczenia.</p></details>
-    <details><summary>Brakuje odcinka albo dane są złe.</summary><p>Lista odcinków pochodzi z OpenStreetMap i jest aktualizowana codziennie. Napisz do nas na <a href="mailto:nalimicie.app@gmail.com">nalimicie.app@gmail.com</a>, a sprawdzimy dane.</p></details>
-    <details><summary>Czy wynik w aplikacji to to samo co pomiar urzędowy?</summary><p>Aplikacja jest pomocnicza. Długości odcinków i obliczenia mogą się nieznacznie różnić od pomiaru urzędowego. Zawsze obowiązują znaki drogowe i limit chwilowy, a za prędkość odpowiada kierowca. Nie obsługuj telefonu w czasie jazdy – zamontuj go w uchwycie.</p></details>
-    <details><summary>Czy jest wersja na Androida?</summary><p>Na razie tylko iPhone. Napisz do nas, jeśli czekasz na Androida – to pomaga nam zdecydować.</p></details>
+  <div class="wrap grid">
+    <div><h2 style="font-size:clamp(30px,3.6vw,44px)">Pytania</h2><p class="muted" style="margin-top:16px">Nie ma tu odpowiedzi? Napisz: <a href="mailto:nalimicie.app@gmail.com">nalimicie.app@gmail.com</a></p></div>
+    <div>
+      <details><summary>Czy to legalne?</summary><p>Tak. Informowanie o lokalizacji odcinkowych pomiarów prędkości jest w Polsce legalne. NaLimicie nie wykrywa urządzeń pomiarowych – korzysta z publicznej mapy odcinków i GPS w telefonie.</p></details>
+      <details><summary>Ile kosztuje?</summary><p>Nic. Bez reklam i bez konta.</p></details>
+      <details><summary>Pomiar nie startuje. Co zrobić?</summary><p>Przed jazdą stuknij „Jadę” – wtedy pomiar działa także przy zablokowanym ekranie i z nawigacją na wierzchu. Sprawdź, czy włączona jest dokładna lokalizacja (Ustawienia iPhone’a → Aplikacje → NaLimicie → Lokalizacja). Pomiar zaczyna się po przejechaniu bramki startowej w kierunku jazdy.</p></details>
+      <details><summary>Dlaczego aplikacja prosi o lokalizację „Zawsze”?</summary><p>Dzięki temu jazda rozpoczęta przyciskiem „Jadę” nie przerwie się, jeśli iOS zamknie aplikację w tle. Bez „Jadę” lokalizacja nie jest używana w tle.</p></details>
+      <details><summary>Nie słyszę komunikatów.</summary><p>Sprawdź, czy komunikaty nie są wyciszone na ekranie głównym aplikacji i czy w Ustawieniach → Komunikaty głos nie jest wyłączony. Sprawdź też głośność telefonu i połączenie z autem.</p></details>
+      <details><summary>Czy zużywa dużo baterii?</summary><p>Na odcinku GPS pracuje z pełną dokładnością. Daleko od odcinków aplikacja go ogranicza, a na postoju prawie nie używa. W uchwycie z ładowarką nie ma to znaczenia.</p></details>
+      <details><summary>Brakuje odcinka albo dane się nie zgadzają.</summary><p>Lista odcinków pochodzi z OpenStreetMap i jest aktualizowana codziennie. Napisz do nas, a sprawdzimy dane.</p></details>
+      <details><summary>Czy wynik to to samo co pomiar urzędowy?</summary><p>Aplikacja jest pomocnicza. Długości odcinków i obliczenia mogą się nieznacznie różnić od pomiaru urzędowego. Zawsze obowiązują znaki i limit chwilowy, a za prędkość odpowiada kierowca. Nie obsługuj telefonu w czasie jazdy.</p></details>
+      <details><summary>Czy będzie wersja na Androida?</summary><p>Na razie tylko iPhone. Jeśli czekasz na Androida, napisz – to pomaga nam zdecydować.</p></details>
+    </div>
   </div>
 </section>
 
-<section class="final">
-  <div class="wrap">
-    <img src="img/icon-512.png" alt="Ikona NaLimicie" loading="lazy">
-    <h2>Następny odcinek przejedź spokojnie.</h2>
-    <p class="lead" style="margin:18px auto 0">NaLimicie wkrótce w App Store. Chcesz testować wcześniej? Napisz – wyślemy zaproszenie do wersji testowej.</p>
-    <div class="cta">
-      <a class="badge soon" href="mailto:nalimicie.app@gmail.com?subject=Chc%C4%99%20testowa%C4%87%20NaLimicie">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.730-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.240-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.4-.92-2.41-3.66ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.760-.96 2.8 1.02.08 2.06-.52 2.69-1.28Z"/></svg>
-        <div><small>Wkrótce w</small><span>App Store</span></div>
-      </a>
-    </div>
+<section class="end" id="pobierz" style="max-width:var(--max);margin:0 auto">
+  <h2>Następny odcinek przejedź spokojnie.</h2>
+  <div class="row">
+    <a class="store" href="mailto:nalimicie.app@gmail.com?subject=Chc%C4%99%20testowa%C4%87%20NaLimicie">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.150 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.4-.92-2.41-3.66ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28Z"/></svg>
+      <span><small>Wkrótce w</small><b>App Store</b></span>
+    </a>
+    <p class="muted" style="max-width:26em">Aplikacja jest w ostatnich testach. Chcesz jeździć z nią wcześniej? <a href="mailto:nalimicie.app@gmail.com?subject=Chc%C4%99%20testowa%C4%87%20NaLimicie">Napisz</a> – wyślemy zaproszenie.</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="links"><a href="mailto:nalimicie.app@gmail.com">Kontakt</a><a href="privacy.html">Polityka prywatności</a><a href="#pytania">Pomoc</a></div>
-    <div>Aplikacja ma charakter pomocniczy. Obowiązują znaki drogowe i przepisy ruchu drogowego.</div>
-    <div>Dane odcinków: © <a href="https://www.openstreetmap.org/copyright">współtwórcy OpenStreetMap</a>. Baza odcinków (<a href="sections.json">sections.json</a>) jest udostępniana na licencji <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</div>
-    <div>iPhone i App Store są znakami towarowymi Apple Inc. © 2026 NaLimicie</div>
+    <div>
+      <nav><a href="mailto:nalimicie.app@gmail.com">Kontakt</a><a href="privacy.html">Polityka prywatności</a><a href="#pytania">Pomoc</a></nav>
+      <p style="margin-top:16px">© 2026 NaLimicie. iPhone i App Store są znakami towarowymi Apple Inc.</p>
+    </div>
+    <div>
+      <p>Aplikacja ma charakter pomocniczy. Obowiązują znaki drogowe i przepisy ruchu drogowego.</p>
+      <p>Dane odcinków: © <a href="https://www.openstreetmap.org/copyright">współtwórcy OpenStreetMap</a>. Baza (<a href="sections.json">sections.json</a>) na licencji <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
+    </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  // A 14 km section, limit 140: a bit too fast at first, then traffic, then cruise just under the limit.
+  var L=14, LIM=140, DUR=18000, n=700;
+  function speed(x){return x<4?152:x<8?112:136;}
+  var X=[0],T=[0];
+  for(var i=1;i<=n;i++){var dx=L/n,x=dx*i;X.push(x);T.push(T[i-1]+dx/speed(x-dx/2));}
+  function $(id){return document.getElementById(id)}
+  var sim=$('sim');
+  function draw(k){
+    var x=X[k],t=T[k],p=x/L,ghost=Math.min(1,t*LIM/L);
+    $('car').style.left=(p*100)+'%';$('done').style.width=(p*100)+'%';$('ghost').style.left=(ghost*100)+'%';
+    var avg=k?x/t:0,buf=(t-x/LIM)*3600,over=k>0&&avg>LIM+0.4,remT=L/LIM-t,allow=remT>0?Math.min(LIM,(L-x)/remT):0;
+    sim.classList.toggle('over',over);
+    $('avg').textContent=k?Math.round(avg):'–';
+    $('allow').textContent=Math.floor(over?Math.min(allow,LIM-1):allow);
+    $('allowLbl').textContent=over?'Zwolnij do, km/h':'Możesz jechać do, km/h';
+    $('buf').textContent=(buf>=0.5?'+':buf<=-0.5?'−':'')+Math.abs(Math.round(buf))+' s';
+    $('kmnow').textContent=x.toFixed(1).replace('.',',')+' km · limit 140';
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){draw(Math.round(n*0.62));return;}
+  var start=null,running=false;
+  function frame(ts){
+    if(!running)return;
+    if(start===null)start=ts;
+    var e=(ts-start)%(DUR+2500);
+    draw(Math.round(Math.min(1,e/DUR)*n));
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(function(es){
+    var v=es[0].isIntersecting;
+    if(v&&!running){running=true;start=null;requestAnimationFrame(frame);}
+    if(!v)running=false;
+  },{threshold:.3}).observe(sim);
+  draw(0);
+})();
+</script>
 </body>
 </html>
