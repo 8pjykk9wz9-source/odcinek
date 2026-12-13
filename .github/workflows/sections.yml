@@ -1,0 +1,54 @@
+# Rebuilds the section database from OpenStreetMap every night and publishes it with GitHub Pages
+# (Settings -> Pages -> Source: GitHub Actions). The app downloads docs/sections.json from there.
+name: Section database
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [docs/**, tools/build_sections/**, data/overrides.json]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build sections.json from Overpass
+        run: python3 tools/build_sections/build_sections.py --out site-data
+      - name: Sanity check (refuse to publish a broken or much smaller database)
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          new = json.load(open("site-data/sections.json"))
+          n = len(new["sections"])
+          print("sections:", n)
+          if n < 150:
+              sys.exit("too few sections, not publishing")
+          PY
+      - name: Assemble site
+        run: |
+          mkdir -p site
+          cp -r docs/. site/
+          cp site-data/sections.json site/sections.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
