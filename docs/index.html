@@ -18,7 +18,7 @@
 :root{
   --paper:#f2f0eb;--paper2:#e9e6df;--ink:#111110;--ink2:#55534e;--ink3:#8c8a84;--hair:rgba(17,17,16,.12);
   --asphalt:#141414;--green:#1e9a4a;--orange:#e07b00;--red:#d6262d;
-  --max:1180px;--pad:clamp(20px,4vw,40px);
+  --max:1280px;--pad:clamp(20px,4vw,40px);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
@@ -29,7 +29,7 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .num{font-variant-numeric:tabular-nums}
-h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h1,h2,h3{text-wrap:balance;font-family:var(--display);margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.02}
 h2{font-size:clamp(36px,5.4vw,68px)}
 p{margin:0}
 .muted{color:var(--ink2)}
@@ -45,11 +45,22 @@ p{margin:0}
 @media(max-width:700px){.top nav a:not(:last-child){display:none}}
 
 /* hero */
-.hero{padding-top:clamp(40px,8vw,110px)}
-.hero h1{font-size:clamp(48px,8.6vw,118px);letter-spacing:-.05em;line-height:.95;max-width:13.5ch}
+.hero{padding-top:clamp(40px,8vw,96px)}
+.hero h1{font-size:clamp(48px,8.6vw,96px);letter-spacing:-.05em;line-height:.95;max-width:13.5ch}
 .hero h1 span{color:var(--ink3)}
-.hero-row{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:40px}
+.hero h1 b{font-weight:inherit}
+.hero-row{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:36px}
 .hero-row p{max-width:31em;font-size:clamp(18px,1.6vw,21px);color:var(--ink2)}
+@media(min-width:1024px){
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(32px,4vw,64px);align-items:center;min-height:min(720px,calc(100vh - 120px));padding-top:16px;padding-bottom:16px}
+  main .road{padding-top:clamp(56px,6vw,96px)}
+  .hero h1{font-size:clamp(52px,4.9vw,74px);max-width:none;text-wrap:wrap}
+  .hero h1 span,.hero h1 .l{display:block;white-space:nowrap}
+  .hero-row{grid-template-columns:1fr;gap:32px;margin-top:32px}
+  .hero-row p{max-width:27em}
+  .hero .actions{flex-direction:row;align-items:center;gap:24px}
+  .hero .phones{margin:0;max-width:none}
+}
 .store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;border-radius:12px;padding:9px 18px 9px 14px;line-height:1.1}
 .store svg{width:24px;height:28px}
 .store small{display:block;font-size:11px;opacity:.7}
@@ -59,13 +70,12 @@ p{margin:0}
 @media(max-width:760px){.hero-row{grid-template-columns:1fr}}
 
 /* phones */
-.phones{position:relative;margin-top:clamp(56px,8vw,96px);height:clamp(420px,62vw,760px)}
-.ph{position:absolute;top:0;width:clamp(170px,26vw,330px);aspect-ratio:1320/2868;border-radius:13%/6%;padding:1.3%;background:#0b0b0b;box-shadow:0 40px 70px -30px rgba(0,0,0,.45),0 12px 24px -12px rgba(0,0,0,.3)}
+.phones{position:relative;width:100%;max-width:620px;margin:clamp(48px,8vw,80px) auto 0;aspect-ratio:1/1.06}
+.ph{position:absolute;top:0;width:44%;aspect-ratio:1320/2868;border-radius:13%/6%;padding:1.3%;background:#0b0b0b;box-shadow:0 40px 70px -30px rgba(0,0,0,.45),0 12px 24px -12px rgba(0,0,0,.3)}
 .ph img{width:100%;height:100%;object-fit:cover;border-radius:11.5%/5.3%}
-.ph.a{left:50%;transform:translateX(-50%);z-index:3}
-.ph.b{left:50%;transform:translateX(-128%) translateY(9%) scale(.9);z-index:2}
-.ph.c{left:50%;transform:translateX(28%) translateY(9%) scale(.9);z-index:2}
-@media(max-width:700px){.ph.b{transform:translateX(-112%) translateY(10%) scale(.86)}.ph.c{transform:translateX(12%) translateY(10%) scale(.86)}}
+.phones .ph.a{left:28%;z-index:3}
+.phones .ph.b{left:0;top:9%;width:37%;z-index:2}
+.phones .ph.c{right:0;top:9%;width:37%;z-index:2}
 
 /* road */
 .road{padding:clamp(80px,11vw,150px) 0}
@@ -174,7 +184,8 @@ footer p+p{margin-top:8px}
 
 <main>
 <section class="wrap hero">
-  <h1>Odcinkowy pomiar liczy średnią. <span>Ty już nie musisz.</span></h1>
+  <div>
+  <h1><b class="l">Odcinkowy pomiar</b> <b class="l">liczy średnią.</b> <span>Ty już nie musisz.</span></h1>
   <div class="hero-row">
     <p>NaLimicie liczy Twoją średnią prędkość od bramki do bramki – tak jak system pomiarowy – i mówi, ile możesz jechać, żeby na mecie wszystko się zgadzało.</p>
     <div class="actions">
@@ -185,6 +196,7 @@ footer p+p{margin-top:8px}
       </a>
       <a class="link" href="mailto:nalimicie.app@gmail.com?subject=Chc%C4%99%20testowa%C4%87%20NaLimicie">Chcę testować wcześniej</a>
     </div>
+  </div>
   </div>
   <div class="phones" aria-label="Ekrany aplikacji">
     <div class="ph b"><img src="img/zwolnij.jpg" width="414" height="900" alt="Średnia 140 na pomarańczowo: zwolnij do 139"></div>
