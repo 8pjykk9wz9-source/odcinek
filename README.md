@@ -8,4 +8,10 @@ na GitHub Pages.
 - `tools/build_sections/build_sections.py` – generator bazy (Overpass API → sections.json)
 - `.github/workflows/sections.yml` – nocna aktualizacja i publikacja
 
-Dane odcinków: © współtwórcy OpenStreetMap, licencja ODbL.
+## Licencje
+
+- **Baza odcinków (`sections.json`)** powstaje z danych OpenStreetMap i jest udostępniana na licencji
+  [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+  © [współtwórcy OpenStreetMap](https://www.openstreetmap.org/copyright).
+  Możesz ją kopiować i przetwarzać na tych samych warunkach (uznanie źródła, udostępnianie na tej samej licencji).
+- Aktualna baza: https://8pjykk9wz9-source.github.io/odcinek/sections.json
